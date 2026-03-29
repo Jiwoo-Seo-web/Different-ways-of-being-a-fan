@@ -1,0 +1,160 @@
+/* ════════════════════════════════════════
+   FANDOM. — Baseball Fandom Study
+   js/data.js  — personas & questions
+════════════════════════════════════════ */
+
+const PERSONAS = [
+  {
+    key: 'jennie',
+    name: 'Jennie',
+    meta: '23 Female',
+    type: 'Emotion-Driven Fan',
+    label: 'EMOTION-DRIVEN',
+    color: '#C9506A',
+    quote: '"When my team wins, my whole day feels better."',
+    about: 'Jennie watches baseball mainly for the emotions it gives her. Her mood changes depending on wins or losses. She may not know every rule, but she feels deeply connected through emotion.',
+    traits: ['Strong emotions', 'Immersion in the game', 'Feeling connected through wins and losses'],
+    uncomfortable: ['People say she is "too emotional"', 'Her fandom is dismissed as not being real'],
+    prev: null,
+    next: 1,
+  },
+  {
+    key: 'jay',
+    name: 'Jay',
+    meta: '27 Male',
+    type: 'Player-Oriented Fan',
+    label: 'PLAYER-ORIENTED',
+    color: '#3B7DD8',
+    quote: '"I started watching baseball because of this player."',
+    about: "Jay follows one specific player closely. More than the team, the player's story keeps him interested. He tracks their career arc, personal milestones, and the human journey behind the jersey.",
+    traits: ['Individual players', 'Growth and effort', 'Personal stories behind athletes'],
+    uncomfortable: ['People say he is "not a real fan"', 'His support is seen as shallow'],
+    prev: 0,
+    next: 2,
+  },
+  {
+    key: 'yuna',
+    name: 'Yuna',
+    meta: '25 Female',
+    type: 'Experience-Focused Fan',
+    label: 'EXPERIENCE-FOCUSED',
+    color: '#3A9E6A',
+    quote: '"I remember the day more than the result."',
+    about: 'Yuna enjoys baseball as an experience. The stadium atmosphere and memories matter more than the final score. For her, a game is a place to be — not just a score to follow.',
+    traits: ['Stadium atmosphere', 'Memories and moments', 'Special experiences at games'],
+    uncomfortable: ['People call her a "casual fan"', 'Her enjoyment is dismissed as not serious'],
+    prev: 1,
+    next: 3,
+  },
+  {
+    key: 'sera',
+    name: 'Sera',
+    meta: '29 Female',
+    type: 'Community-Connected Fan',
+    label: 'COMMUNITY-CONNECTED',
+    color: '#C49B2A',
+    quote: '"Baseball feels better when we enjoy it together."',
+    about: 'Sera enjoys baseball because it connects her with people. Shared cheering makes her feel like she belongs. The sport is the glue that binds her social world together.',
+    traits: ['Belonging and togetherness', 'Shared experience with others', 'Being part of a fan community'],
+    uncomfortable: ['Fans are divided or compared against each other', 'The fandom becomes aggressive or exclusive'],
+    prev: 2,
+    next: 4,
+  },
+  {
+    key: 'hoon',
+    name: 'Hoon',
+    meta: '31 Male',
+    type: 'Knowledge-Engaged Fan',
+    label: 'KNOWLEDGE-ENGAGED',
+    color: '#6B52C8',
+    quote: '"Understanding the game makes it more enjoyable."',
+    about: 'Hoon enjoys baseball by understanding rules, strategy, and statistics. Context makes the game more meaningful. He appreciates the chess match happening between managers as much as the action on the field.',
+    traits: ['Deep knowledge of the game', 'Context and strategy', 'Statistics and analytical thinking'],
+    uncomfortable: ['Fans are judged only by passion or noise', 'Knowledge is used to look down on others'],
+    prev: 3,
+    next: null,
+  },
+];
+
+const QUESTIONS = [
+  {
+    text: 'Why do you usually go to the stadium?',
+    options: [
+      { text: 'To scream my lungs out and feel the raw energy!', type: 'jennie' },
+      { text: 'To see my absolute favorite player up close.', type: 'jay' },
+      { text: 'For the food, the beer, and overall vibe.', type: 'yuna' },
+      { text: 'To hang out with my friends and fellow fans.', type: 'sera' },
+      { text: 'To see the tactical shifts and formations live.', type: 'hoon' },
+    ],
+  },
+  {
+    text: "Your team just lost a close, heartbreaking game. What's your reaction?",
+    options: [
+      { text: "I'm devastated. My mood is ruined for the rest of the night.", type: 'jennie' },
+      { text: 'I immediately check the box score to see how my guy performed.', type: 'jay' },
+      { text: "It's okay, I still had a great time watching the game.", type: 'yuna' },
+      { text: 'I head to the fan forums or the group chat to commiserate.', type: 'sera' },
+      { text: 'I analyze the stats to figure out exactly where we went wrong.', type: 'hoon' },
+    ],
+  },
+  {
+    text: "What's your favorite part of the off-season?",
+    options: [
+      { text: 'Honestly, just counting the agonizing days until Opening Day.', type: 'jennie' },
+      { text: "Following my favorite player's social media and winter workouts.", type: 'jay' },
+      { text: 'Reminiscing about the best stadium road trips from last year.', type: 'yuna' },
+      { text: 'Organizing watch parties and events for the upcoming season.', type: 'sera' },
+      { text: 'Analyzing trades, draft picks, and deep roster building.', type: 'hoon' },
+    ],
+  },
+  {
+    text: 'How do you typically watch a game on TV at home?',
+    options: [
+      { text: 'Standing up, yelling at the screen, living every single pitch.', type: 'jennie' },
+      { text: 'I mostly pay close attention when certain players are involved.', type: 'jay' },
+      { text: 'With great snacks in hand, enjoying the comforting background noise.', type: 'yuna' },
+      { text: 'Actively messaging in a group chat or Discord with my fan group.', type: 'sera' },
+      { text: 'With another screen open tracking advanced metrics and heatmaps.', type: 'hoon' },
+    ],
+  },
+  {
+    text: 'When buying team merchandise, what do you usually gravitate towards?',
+    options: [
+      { text: 'Anything with the primary team logo to show my raw pride.', type: 'jennie' },
+      { text: 'The authentic jersey of my absolute favorite player.', type: 'jay' },
+      { text: 'Commemorative items like special event tickets, cups, or pins.', type: 'yuna' },
+      { text: 'Matching gear or specific inside-joke shirts with my fan club.', type: 'sera' },
+      { text: 'Books, documentaries, or historical gear about the sport.', type: 'hoon' },
+    ],
+  },
+  {
+    text: 'A highly touted rookie just got called up to the majors. Your thought?',
+    options: [
+      { text: 'I hope they bring the fire and passion this team desperately needs!', type: 'jennie' },
+      { text: 'I wonder about their background and minor league journey.', type: 'jay' },
+      { text: "I can't wait to buy a ticket to see their debut game live!", type: 'yuna' },
+      { text: 'I immediately ask the group chat what everyone thinks about the kid.', type: 'sera' },
+      { text: "Let's look at their minor league OPS+, walk rate, and spin metrics.", type: 'hoon' },
+    ],
+  },
+  {
+    text: "In your mind, what constitutes a truly 'perfect' game day?",
+    options: [
+      { text: 'A thrilling, heart-stopping walk-off win in the 9th inning.', type: 'jennie' },
+      { text: 'My favorite player hits a home run or pitches an absolute gem.', type: 'jay' },
+      { text: 'Beautiful weather, amazing seats, and the perfect hot dog.', type: 'yuna' },
+      { text: 'A massive tailgate with a huge group of friends beforehand.', type: 'sera' },
+      { text: 'A well-managed, strategically flawless victory by our manager.', type: 'hoon' },
+    ],
+  },
+  {
+    text: 'If you had the power to change one thing about your franchise?',
+    options: [
+      { text: 'Make the players play with more visible heart and hustle!', type: 'jennie' },
+      { text: 'Guarantee that we keep our star players forever, no trades.', type: 'jay' },
+      { text: 'Build a truly world-class, unforgettable stadium experience.', type: 'yuna' },
+      { text: 'Create more official, team-sponsored events for fans to meet up.', type: 'sera' },
+      { text: 'Adopt a much more rigorous, data-driven approach to the game.', type: 'hoon' },
+    ],
+  },
+];

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FANDOM. — Baseball Fandom Study</title>
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       SCREEN 1 — INTRO
+  ══════════════════════════════════════ -->
+  <div class="screen active" id="screen-intro">
+    <div class="header">
+      <span class="logo" onclick="showScreen('screen-intro')" style="cursor:pointer">FANDOM.</span>
+      <span class="credit">@Seo Jiwoo</span>
+    </div>
+    <div class="hero">
+      <div class="study-label">B A S E B A L L &nbsp; F A N D O M &nbsp; S T U D Y</div>
+      <h1 class="hero-title">Different Ways of<br>Being a Fan.</h1>
+      <p class="hero-sub">
+        We all watch the same game, but we experience it differently.
+        Discover your fan persona in 8 questions.
+      </p>
+      <button class="btn-primary" onclick="showScreen('screen-personas')">
+        START &nbsp;→
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SCREEN 2 — PERSONA OVERVIEW (3 + 2)
+  ══════════════════════════════════════ -->
+  <div class="screen" id="screen-personas">
+    <div class="header">
+      <span class="logo" onclick="showScreen('screen-intro')" style="cursor:pointer">FANDOM.</span>
+      <span class="credit">@Seo Jiwoo</span>
+    </div>
+    <div class="personas-body">
+      <div class="personas-eyebrow">Which Fan are You?</div>
+      <div class="personas-title">Meet the five fan personas.</div>
+      <div class="personas-sub">Click any card to learn more.</div>
+
+      <div class="persona-grid">
+
+        <!-- Top row — 3 cards -->
+        <div class="persona-row-top">
+          <div class="persona-card" onclick="showPersonaDetail(0)">
+            <div class="persona-num">0 1</div>
+            <div class="persona-name">Jennie</div>
+            <div class="persona-type-tag" style="color:var(--jennie)">Emotion-Driven Fan</div>
+          </div>
+          <div class="persona-card" onclick="showPersonaDetail(1)">
+            <div class="persona-num">0 2</div>
+            <div class="persona-name">Jay</div>
+            <div class="persona-type-tag" style="color:var(--jay)">Player-Oriented Fan</div>
+          </div>
+          <div class="persona-card" onclick="showPersonaDetail(2)">
+            <div class="persona-num">0 3</div>
+            <div class="persona-name">Yuna</div>
+            <div class="persona-type-tag" style="color:var(--yuna)">Experience-Focused Fan</div>
+          </div>
+        </div>
+
+        <!-- Bottom row — 2 cards, centered -->
+        <div class="persona-row-bottom">
+          <div class="persona-card" onclick="showPersonaDetail(3)">
+            <div class="persona-num">0 4</div>
+            <div class="persona-name">Sera</div>
+            <div class="persona-type-tag" style="color:var(--sera)">Community-Connected Fan</div>
+          </div>
+          <div class="persona-card" onclick="showPersonaDetail(4)">
+            <div class="persona-num">0 5</div>
+            <div class="persona-name">Hoon</div>
+            <div class="persona-type-tag" style="color:var(--hoon)">Knowledge-Engaged Fan</div>
+          </div>
+        </div>
+
+      </div><!-- /persona-grid -->
+
+      <button class="btn-begin" onclick="startQuiz()">
+        B E G I N &nbsp; A S S E S S M E N T &nbsp;→
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SCREEN 3 — PERSONA DETAIL
+  ══════════════════════════════════════ -->
+  <div class="screen" id="screen-persona-detail">
+    <div class="persona-detail-header">
+      <button class="back-link" onclick="showScreen('screen-personas')">← All Personas</button>
+      <span class="credit">@Seo Jiwoo</span>
+    </div>
+    <div class="detail-scroll">
+      <!-- Filled dynamically by app.js → showPersonaDetail() -->
+      <div id="persona-detail-content" class="detail-inner"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SCREEN 4 — QUESTION
+  ══════════════════════════════════════ -->
+  <div class="screen" id="screen-question">
+    <div class="q-top-bar">
+      <span class="logo" onclick="showScreen('screen-intro')" style="cursor:pointer">FANDOM.</span>
+    </div>
+    <div class="q-body">
+      <div class="q-counter-inline" id="q-counter">QUESTION 1 OF 8</div>
+      <div class="q-text" id="q-text"></div>
+      <div class="options-list" id="options-list"></div>
+    </div>
+    <div class="q-footer">
+      <button class="btn-primary" id="next-btn" disabled onclick="nextQuestion()">
+        <span id="next-label">NEXT</span> &nbsp;→
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SCREEN 5 — RESULT
+  ══════════════════════════════════════ -->
+  <div class="screen" id="screen-result">
+    <div class="header">
+      <span class="logo" onclick="showScreen('screen-intro')" style="cursor:pointer">FANDOM.</span>
+      <span class="credit">@Seo Jiwoo</span>
+    </div>
+    <div class="result-body">
+      <div class="result-eyebrow">Your Persona</div>
+      <div class="result-type-badge" id="result-badge"></div>
+      <div class="result-name"       id="result-name"></div>
+      <div class="result-meta"       id="result-meta"></div>
+      <div class="result-line"       id="result-line"></div>
+
+      <div class="result-card">
+        <div class="result-quote" id="result-quote"></div>
+        <div class="result-desc"  id="result-desc"></div>
+      </div>
+
+      <div class="dna-card">
+        <div class="dna-heading">Fandom DNA</div>
+        <!-- Filled dynamically by app.js → showResult() -->
+        <div id="dna-bars"></div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn-share" onclick="shareResult()">⤴ &nbsp;Share Result</button>
+        <button class="btn-retry" onclick="showScreen('screen-intro')">↺ &nbsp;Retry</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts — data must load before app -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
